@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b090f">
+<meta name="description" content="Adam Twam, student entrepreneur and developer in Greenville, South Carolina. Explore Marketify AI, MasterBaller, and Code4Better.">
+<title>Adam Twam | Student Entrepreneur &amp; Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b090f; --panel:#120e19; --edge:#30233c;
+  --ink:#f5effa; --muted:#b8adca; --purple:#c18aff;
+}
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:8rem }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 1rem/1.65 "Roboto Mono",monospace;
+}
+a { color:inherit; text-decoration:none }
+a:focus-visible, button:focus-visible { outline:2px solid var(--purple); outline-offset:5px }
+h1,h2,h3,p,figure { margin:0 }
+.wrap { width:min(100% - 2rem,1280px); margin-inline:auto }
+header {
+  position:sticky; top:0; z-index:2; border-bottom:1px solid var(--edge);
+  background:#0b090ff5; backdrop-filter:blur(12px);
+}
+.bar, .meta, .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.25rem }
+.bar, .meta { justify-content:space-between; padding:.65rem 0 }
+.brand { font-weight:700; white-space:nowrap }
+.brand b,.accent,.eyebrow { color:var(--purple) }
+.brand b {
+  display:inline-grid; place-items:center; width:2.2rem; height:2.2rem;
+  border:1px solid #c18aff66; border-radius:.35rem; background:#c18aff15;
+}
+nav { display:flex; flex-wrap:wrap; gap:0 1.15rem }
+nav a,.meta a,.brand { display:inline-flex; align-items:center; gap:.45rem; min-height:44px }
+nav a,.meta { color:var(--muted); font-size:.85rem }
+nav a:hover,.meta a:hover { color:var(--ink) }
+.hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:1.25rem; padding:4.5rem 0 3rem }
+.eyebrow { font-size:.82rem; font-weight:600; letter-spacing:.08em }
+.badge {
+  display:inline-block; padding:.4rem .8rem; border:1px solid #c18aff55;
+  background:#c18aff12; border-radius:99px;
+}
+h1 { margin:1.5rem 0; font-size:clamp(4rem,9vw,8rem); line-height:.87; letter-spacing:-.105em }
+h1 .accent { background:linear-gradient(105deg,#e2bcff,#a76af3); color:transparent; background-clip:text }
+h2 { font-size:clamp(2rem,5vw,3.6rem); line-height:1.13; letter-spacing:-.07em; margin:.65rem 0 1.2rem }
+h3 { line-height:1.3; margin:.5rem 0 }
+.lead { font-size:1.1rem; font-weight:600 }
+.copy { color:var(--muted); max-width:55ch; margin-top:.75rem }
+.actions { margin-top:1.5rem }
+.button {
+  display:inline-flex; align-items:center; min-height:48px; padding:.5rem 1rem;
+  border:1px solid var(--edge); border-radius:.4rem; background:var(--panel);
+  font-size:.88rem; font-weight:600; transition:background .2s,border-color .2s;
+}
+.button:hover,.card:hover { border-color:var(--purple) }
+.primary { background:var(--purple); color:#160a21; border-color:transparent }
+.primary:hover { background:#ddbdff }
+.sculpture { position:relative; width:100%; max-width:590px; margin-inline:auto }
+.sculpture svg {
+  display:block; width:100%; overflow:visible;
+  background:radial-gradient(ellipse,#4e187e55,transparent 66%);
+}
+.sculpture figcaption { position:absolute; top:0; right:4% }
+.motion {
+  position:absolute; right:4%; bottom:0; min-height:44px; padding:0 .7rem;
+  color:var(--muted); font:inherit; font-size:.72rem; background:var(--bg);
+  border:1px solid var(--edge); border-radius:.35rem; cursor:pointer;
+}
+.meta { border-block:1px solid var(--edge); letter-spacing:.06em }
+.band { padding:clamp(3rem,7vw,6rem) 0 }
+.cards,.about { display:grid; gap:1rem }
+.cards { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.75rem }
+.card,.details,.contact { padding:clamp(1.15rem,3vw,2rem); border:1px solid var(--edge); border-radius:.75rem }
+.card { display:flex; flex-direction:column; background:var(--panel); transition:border-color .2s }
+.card figure { display:flex; justify-content:space-between; align-items:start; margin-bottom:1.3rem; color:var(--purple) }
+.glyph { display:grid; place-items:center; width:3rem; height:3rem; border:1px solid #c18aff55; border-radius:.45rem; background:#c18aff15 }
+.card .copy,.details .copy { font-size:.9rem }
+.tags { display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:.75rem 0 0 }
+.card .tags { padding-top:1rem; margin-top:auto }
+.tags li { border:1px solid var(--edge); border-radius:.25rem; padding:.25rem .5rem; font-size:.78rem; color:var(--muted) }
+.panel { background:var(--panel); border-block:1px solid var(--edge) }
+.about { grid-template-columns:1fr 1fr; align-items:start; gap:2rem }
+.details { background:var(--bg) }
+.details article + article { border-top:1px solid var(--edge); margin-top:1rem; padding-top:1rem }
+.details .copy { margin-top:0 }
+.contact { border-color:#c18aff55; background:radial-gradient(ellipse at top right,#281238,#110d18 65%) }
+footer { border-top:1px solid var(--edge) }
+footer .meta { border:0 }
+.slide { animation:slide .58s cubic-bezier(.2,.7,.2,1) both }
+@keyframes slide { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:none } }
+@media (max-width:800px) {
+  .hero,.about,.cards { grid-template-columns:1fr }
+  .hero { padding-top:3rem }
+  .bar { gap:0 1rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *, *::before, *::after { animation:none!important; transition:none!important }
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Adam Twam, home"><b aria-hidden="true">&gt;_</b> <span>adam<span class="accent">.twam</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work"><span class="accent">01.</span> Work</a>
+      <a href="#about"><span class="accent">02.</span> About</a>
+      <a href="#contact"><span class="accent">03.</span> Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <p class="badge eyebrow slide">● STUDENT ENTREPRENEUR</p>
+      <h1 id="hero-title" class="slide" style="animation-delay:70ms">Adam<br><span class="accent">Twam.</span></h1>
+      <div class="slide" style="animation-delay:150ms">
+        <p class="lead"><span class="accent">&gt;</span> Founder. Developer. Student.</p>
+        <p class="copy">I build AI products for small businesses and young athletes, and help nonprofits make better use of technology.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my work →</a>
+          <a class="button" href="#contact">Get in touch ↗</a>
+        </div>
+      </div>
+    </div>
+    <figure class="sculpture">
+      <figcaption class="eyebrow">FIG 01 / WIREFRAME</figcaption>
+      <svg viewBox="0 0 540 450" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M26 0H0V26" fill="none" stroke="#8b5eb5" opacity=".22"/>
+          </pattern>
+          <radialGradient id="fade">
+            <stop offset=".35" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="grid-fade"><ellipse cx="270" cy="225" rx="270" ry="230" fill="url(#fade)"/></mask>
+          <linearGradient id="wire" x2="1" y2="1">
+            <stop stop-color="#e1abff"/><stop offset="1" stop-color="#9149ef"/>
+          </linearGradient>
+        </defs>
+        <rect width="540" height="450" fill="url(#grid)" mask="url(#grid-fade)"/>
+        <g fill="none" stroke="#9d63dd" opacity=".45">
+          <circle cx="270" cy="223" r="207" stroke-dasharray="2 8"/>
+          <circle cx="270" cy="223" r="182" opacity=".5"/>
+          <path d="M30 223h480M270 19v408" stroke-dasharray="5 8"/>
+          <path d="M21 75V50h25m448 0h25v25M21 375v25h25m448 0h25v-25"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <path id="back" stroke="#7944bc" stroke-width=".65" opacity=".5"/>
+          <path id="front" stroke="url(#wire)" stroke-width=".9"
+                style="filter:drop-shadow(0 0 4px #a454ff)"/>
+        </g>
+      </svg>
+      <button type="button" class="motion" id="motion" hidden>Pause 3D</button>
+    </figure>
+  </section>
+
+  <div class="wrap meta">
+    <span><span class="accent">⌖</span> GREENVILLE, SC</span>
+    <a href="#work">SCROLL TO EXPLORE <span class="accent">↓</span></a>
+  </div>
+
+  <section class="wrap band" id="work" aria-labelledby="work-title">
+    <div data-slide>
+      <p class="eyebrow">// 01 · PORTFOLIO</p>
+      <h2 id="work-title">Selected work<span class="accent">.</span></h2>
+    </div>
+    <div class="cards">
+      <a class="card" data-slide href="https://marketify-ai.vercel.app">
+        <figure aria-hidden="true"><span class="glyph">↗</span><span>↗</span></figure>
+        <p class="eyebrow">AI · MARKETING</p>
+        <h3>Marketify AI</h3>
+        <p class="copy">An AI marketing agent that helps small businesses research competitors, find leads, and write personalized outreach.</p>
+        <ul class="tags"><li>AI agents</li><li>Market research</li></ul>
+      </a>
+      <a class="card" data-slide href="https://masterballer.vercel.app">
+        <figure aria-hidden="true"><span class="glyph">◎</span><span>↗</span></figure>
+        <p class="eyebrow">AI · SPORTS TECH</p>
+        <h3>MasterBaller</h3>
+        <p class="copy">An AI-powered youth soccer platform designed to help players develop on and off the field.</p>
+        <ul class="tags"><li>JavaScript</li><li>Supabase</li></ul>
+      </a>
+      <a class="card" data-slide href="https://code4better-mocha.vercel.app">
+        <figure aria-hidden="true"><span class="glyph">&lt;/&gt;</span><span>↗</span></figure>
+        <p class="eyebrow">TECH · SOCIAL IMPACT</p>
+        <h3>Code4Better</h3>
+        <p class="copy">A community tech initiative helping nonprofits identify where websites, dashboards, and AI tools could make a difference.</p>
+        <ul class="tags"><li>Nonprofits</li><li>Web design</li></ul>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel" id="about" aria-labelledby="about-title">
+    <div class="wrap band about">
+      <div data-slide>
+        <p class="eyebrow">// 02 · BACKGROUND</p>
+        <h2 id="about-title">About me<span class="accent">.</span></h2>
+        <p class="copy">I’m a student founder and aspiring computer science student in Greenville, South Carolina. I like taking an idea from the first sketch to a working product.</p>
+        <h3 class="eyebrow" style="margin-top:1.6rem">// TOOLKIT</h3>
+        <ul class="tags">
+          <li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL</li>
+          <li>Supabase</li><li>AI integration</li><li>Figma</li><li>UI / UX</li>
+          <li>GitHub</li><li>Vercel</li>
+        </ul>
+      </div>
+      <div class="details" data-slide>
+        <article>
+          <p class="eyebrow">EXPERIENCE</p>
+          <h3>Technology Intern · PremierePC</h3>
+          <p class="copy">Contributed to web development, cybersecurity initiatives, and digital content.</p>
+        </article>
+        <article>
+          <p class="eyebrow">EDUCATION</p>
+          <h3>Greenville Tech Charter High School</h3>
+          <p class="copy">Expected May 2027 · Dual enrollment at Greenville Technical College.</p>
+        </article>
+        <article>
+          <p class="eyebrow">RECOGNITION</p>
+          <h3>2026 Young Entrepreneur of the Year</h3>
+          <p class="copy">South Carolina award finalist.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="contact" aria-labelledby="contact-title">
+    <div class="contact" data-slide>
+      <p class="eyebrow">// 03 · CONTACT</p>
+      <h2 id="contact-title">Let’s talk<span class="accent">.</span></h2>
+      <p class="copy">Have a project idea, an opportunity, or a question about something I’ve built? Send me an email.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:atwam9@gmail.com">Email me ↗</a>
+        <a class="button" href="https://github.com/Adam57055">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap meta"><span>© Adam Twam</span><a href="#top">BACK TO TOP ↑</a></div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const solid = document.querySelector('.sculpture');
+const front = document.querySelector('#front');
+const back = document.querySelector('#back');
+const toggle = document.querySelector('#motion');
+const rows = 36, cols = 16, tau = 2 * Math.PI;
+
+const mesh = Array.from({length: rows * cols}, (_, i) => {
+  const row = Math.floor(i / cols);
+  const u = row / rows * tau, v = (i % cols + (row % 2) * .5) / cols * tau;
+  const r = .53 + .07 * Math.cos(5 * u), a = 1.31 + r * Math.cos(v);
+  return [a * Math.cos(u), a * Math.sin(u), r * Math.sin(v)];
+});
+
+function draw(t) {
+  const spin = .24 + t, tilt = .69 + .16 * Math.sin(t);
+  const cs = Math.cos(spin), ss = Math.sin(spin);
+  const ct = Math.cos(tilt), st = Math.sin(tilt);
+  const points = mesh.map(([x,y,z]) => {
+    const a = x * cs - y * ss, b = x * ss + y * cs;
+    const c = b * ct - z * st, d = b * st + z * ct;
+    const k = 684 / (6 - d);
+    return [`${(270 + (a * .87 - c * .49) * k).toFixed(1)} ${(223 + (a * .49 + c * .87) * k).toFixed(1)}`, d];
+  });
+  const paths = ['', ''];
+  points.forEach(([p,d], i) => {
+    const row = Math.floor(i / cols), col = i % cols;
+    const cross = row * cols + (col + 1) % cols;
+    const along = (row + 1) % rows * cols + col;
+    const diagonal = (row + 1) % rows * cols + (col + (row % 2 ? 1 : cols - 1)) % cols;
+    paths[Number(d > .05)] += `M${p}L${points[cross][0]}M${p}L${points[along][0]}L${points[diagonal][0]}Z`;
+  });
+  back.setAttribute('d', paths[0]);
+  front.setAttribute('d', paths[1]);
+}
+
+let paused = false, visible = true, frame, last = 0, angle = 0;
+function tick(now) {
+  if (!last || now - last >= 32) {
+    angle += last ? Math.min(now - last, 64) / 8500 : 0;
+    last = now;
+    draw(angle);
+  }
+  frame = requestAnimationFrame(tick);
+}
+function sync() {
+  cancelAnimationFrame(frame);
+  last = 0;
+  toggle.hidden = reduce.matches;
+  toggle.textContent = paused ? 'Resume 3D' : 'Pause 3D';
+  if (visible && !paused && !reduce.matches && !document.hidden)
+    frame = requestAnimationFrame(tick);
+}
+toggle.addEventListener('click', () => { paused = !paused; sync(); });
+reduce.addEventListener('change', sync);
+document.addEventListener('visibilitychange', sync);
+
+if ('IntersectionObserver' in window) {
+  const onScreen = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  onScreen.observe(solid);
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!reduce.matches) entry.target.classList.add('slide');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold:.16});
+  document.querySelectorAll('[data-slide]').forEach(element => reveal.observe(element));
+}
+draw(0);
+sync();
+</script>
+</body>
+</html>
